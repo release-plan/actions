@@ -24,6 +24,7 @@ runs:
       with:
         fetch-depth: 0
         ref: ${{ inputs.ref }}
+        persist-credentials: false
     - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
         node-version: 24
@@ -33,8 +34,10 @@ runs:
       # ON RELEASE: Update below to the latest sha
       uses: release-plan/actions/find-release-plan-version@ed561973c19bde2b2715c2f69c0d764724ad4616 # v1.1.1
     - name: "Install Release Plan"
-      run: npm install -g release-plan@${{ steps.find-release-plan-version.outputs.version }}
+      run: npm install -g release-plan@${STEPS_FIND_RELEASE_PLAN_VERSION_OUTPUTS_VERSION} # zizmor: ignore[adhoc-packages] we are installing a specific version of release-plan, which is a trusted dependency
       shell: bash
+      env:
+        STEPS_FIND_RELEASE_PLAN_VERSION_OUTPUTS_VERSION: ${{ steps.find-release-plan-version.outputs.version }}
     - name: "Generate Explanation and Prep Changelogs"
       id: explanation
       run: |

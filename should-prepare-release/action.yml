@@ -19,6 +19,7 @@ runs:
       with:
         fetch-depth: 2
         ref: ${{ inputs.ref }}
+        persist-credentials: false
     - id: check-release
       # "String 'release' when the latest commit modified the .release-plan.json file to trigger a release"
       run: |
@@ -35,7 +36,7 @@ runs:
       # only run on push event or workflow dispatch if plan wasn't updated (don't create a release plan when we're releasing)
       # only run on labeled event if the PR has already been merged
       run: |
-        if [[ "${{ steps.check-release.outputs.is_release }}" != "release" ]] && \
+        if [[ "${STEPS_CHECK_RELEASE_OUTPUTS_IS_RELEASE}" != "release" ]] && \
            [[ "${{ github.event_name }}" == "push" || \
               "${{ github.event_name }}" == "workflow_dispatch" || \
               ("${{ github.event_name }}" == "pull_request_target" && "${{ github.event.pull_request.merged }}" == "true") ]]; then
@@ -45,3 +46,5 @@ runs:
           echo "Setting should_prepare=false"
           echo "should_prepare=false" >> $GITHUB_OUTPUT
         fi
+      env:
+        STEPS_CHECK_RELEASE_OUTPUTS_IS_RELEASE: ${{ steps.check-release.outputs.is_release }}

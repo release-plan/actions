@@ -29,8 +29,8 @@ Update actions to full shas by using `npx actions-up`.
 
 Dependabot checks for GitHub Actions updates weekly in the workflows and
 each action directory. Add new action directories to `.github/dependabot.yml`.
-The zizmor workflow scans repository workflows and action definitions and
-reports findings in GitHub code scanning.
+The zizmor workflow scans repository workflows and action definitions and fails when findings are
+detected.
 
 ### Release
 
