@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /find-release-plan-version
+      - /prepare
+      - /should-prepare-release
+    schedule:
+      interval: weekly

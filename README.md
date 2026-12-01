@@ -27,6 +27,11 @@ as determined by `release-plan prepare` as well as the output text.
 
 Update actions to full shas by using `npx actions-up`. 
 
+Dependabot checks for GitHub Actions updates weekly in the workflows and
+each action directory. Add new action directories to `.github/dependabot.yml`.
+The zizmor workflow scans repository workflows and action definitions and
+reports findings in GitHub code scanning.
+
 ### Release
 
 Before a major release, update the version in prepare/action.yml where it says
