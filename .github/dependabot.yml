@@ -8,3 +8,5 @@ updates:
       - /should-prepare-release
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
