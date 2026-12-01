@@ -12,10 +12,13 @@ jobs:
   check-action-version:
     name: Check version used by prepare action version matches latest tag
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Get latest tag
         id: latest-tag
         run: |
@@ -26,7 +29,7 @@ jobs:
       - name: Check prepare/action.yml references latest tag
         run: |
           referenced_sha=$(grep -A1 "ON RELEASE: Update below to the latest sha" prepare/action.yml | tail -n1 | grep -oP '@\K[^ ]+' || true)
-          latest_tag="${{ steps.latest-tag.outputs.tag }}"
+          latest_tag="${STEPS_LATEST_TAG_OUTPUTS_TAG}"
           latest_sha=$(git rev-list -n 1 "$latest_tag")
 
           echo "Referenced SHA in prepare/action.yml = $referenced_sha"
@@ -39,3 +42,5 @@ jobs:
 
           echo "✓ SHA matches latest tag ($latest_tag): $referenced_sha"
         shell: bash
+        env:
+          STEPS_LATEST_TAG_OUTPUTS_TAG: ${{ steps.latest-tag.outputs.tag }}
