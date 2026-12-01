@@ -34,7 +34,4 @@ detected.
 
 ### Release
 
-Before a major release, update the version in prepare/action.yml where it says
-`ON RELEASE:`. Unfortunately, there is no good way to dynamically reference
-the version of the set of actions. 
 To release, create a new release on GitHub with a tag.
