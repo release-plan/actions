@@ -30,9 +30,7 @@ runs:
         node-version: 24
     - name: "Find Release Plan Version"
       id: find-release-plan-version
-      # This is annoying https://github.com/actions/toolkit/issues/1264
-      # ON RELEASE: Update below to the latest sha
-      uses: release-plan/actions/find-release-plan-version@ed561973c19bde2b2715c2f69c0d764724ad4616 # v1.1.1
+      uses: $/find-release-plan-version
     - name: "Install Release Plan"
       run: npm install -g release-plan@${STEPS_FIND_RELEASE_PLAN_VERSION_OUTPUTS_VERSION} # zizmor: ignore[adhoc-packages] we are installing a specific version of release-plan, which is a trusted dependency
       shell: bash
