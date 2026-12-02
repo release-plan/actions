@@ -1,0 +1,6 @@
+# Unlabeled Changes
+
+* [#14](https://github.com/release-plan/actions/pull/14) Add workflow linting to the actions and the repo itself ([@kategengler](https://github.com/kategengler))
+
+
+*Cannot plan release until the above changes are labeled*.
