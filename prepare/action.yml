@@ -14,6 +14,10 @@ inputs:
     description: 'Primary branch'
     required: true
     default: 'main'
+  package:
+    description: 'The npm package that provides the release-plan CLI, for example a fork. Read from devDependencies in package.json.'
+    required: false
+    default: 'release-plan'
 
 runs:
   using: "composite"
@@ -31,10 +35,13 @@ runs:
     - name: "Find Release Plan Version"
       id: find-release-plan-version
       uses: $/find-release-plan-version
+      with:
+        package: ${{ inputs.package }}
     - name: "Install Release Plan"
-      run: npm install -g release-plan@${STEPS_FIND_RELEASE_PLAN_VERSION_OUTPUTS_VERSION} # zizmor: ignore[adhoc-packages] we are installing a specific version of release-plan, which is a trusted dependency
+      run: npm install -g "${RELEASE_PLAN_PACKAGE}@${STEPS_FIND_RELEASE_PLAN_VERSION_OUTPUTS_VERSION}" # zizmor: ignore[adhoc-packages] we are installing a specific version of release-plan, which is a trusted dependency
       shell: bash
       env:
+        RELEASE_PLAN_PACKAGE: ${{ inputs.package }}
         STEPS_FIND_RELEASE_PLAN_VERSION_OUTPUTS_VERSION: ${{ steps.find-release-plan-version.outputs.version }}
     - name: "Generate Explanation and Prep Changelogs"
       id: explanation
