@@ -18,10 +18,22 @@ if the PR has already been merged.
 
 Finds the version of the release plan in the current root.
 
+Set the `package` input to read a different package from `devDependencies`,
+for example a fork of release-plan. The default is `release-plan`.
+
 ### prepare
 
 Runs `release-plan prepare` for the `ref` passed. Outputs the next version 
 as determined by `release-plan prepare` as well as the output text.
+
+Set the `package` input to install a fork of release-plan instead. The fork
+must be in `devDependencies` and must provide a `release-plan` bin.
+
+```yaml
+- uses: release-plan/actions/prepare@<sha>
+  with:
+    package: '@nullvoxpopuli/release-plan'
+```
 
 ## Development
 

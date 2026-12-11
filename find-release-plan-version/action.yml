@@ -1,6 +1,12 @@
 name: Find Release Plan Version
 description: 'Install Release Plan; checkout must run first'
 
+inputs:
+  package:
+    description: 'The npm package that provides the release-plan CLI, for example a fork. Read from devDependencies in package.json.'
+    required: false
+    default: 'release-plan'
+
 outputs:
   version:
     description: "The version of release plan to use"
@@ -12,9 +18,11 @@ runs:
     - name: "Find Release Plan Version"
       id: find-release-plan-version
       run: |
-        semver_string=$(jq -r '.devDependencies["release-plan"]' package.json)
-        echo "Found release-plan@$semver_string in package.json"
-        release_plan_version=$(npm view release-plan@${semver_string} version --json | jq -r 'if type == "array" then .[-1] else . end')
-        echo "Using release-plan@$release_plan_version"
+        semver_string=$(jq -r --arg pkg "$RELEASE_PLAN_PACKAGE" '.devDependencies[$pkg]' package.json)
+        echo "Found $RELEASE_PLAN_PACKAGE@$semver_string in package.json"
+        release_plan_version=$(npm view "$RELEASE_PLAN_PACKAGE@${semver_string}" version --json | jq -r 'if type == "array" then .[-1] else . end')
+        echo "Using $RELEASE_PLAN_PACKAGE@$release_plan_version"
         echo "release_plan_version=$release_plan_version" >> $GITHUB_OUTPUT
       shell: bash
+      env:
+        RELEASE_PLAN_PACKAGE: ${{ inputs.package }}
